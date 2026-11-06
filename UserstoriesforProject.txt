@@ -1,0 +1,112 @@
+User Story Format:
+Title: Create a Profile
+Description: As a new user, I can create a profile so that I can participate in the dating app community.
+
+Acceptance Criteria:
+The user can enter personal information such as name, age, gender, and interests.
+The user can set a username and password for their account.
+The user receives a confirmation after successful profile creation.
+Title: Delete an Account
+Description: As a user, I can delete my account so that my personal information is removed from the app.
+
+Acceptance Criteria:
+The user can find the option to delete their account in the settings.
+The user is asked to confirm their decision before the account is permanently deleted.
+All user data is removed from the app upon deletion.
+Title: Swipe Yes or No
+Description: As a user, I can swipe yes or no on other users' profiles so that I can express interest or disinterest.
+
+Acceptance Criteria:
+The user is presented with profiles of other users one at a time.
+The user can swipe right (yes) or left (no) on each profile.
+The app records the user's choices for potential matches.
+Title: Add Pictures
+Description: As a user, I can add pictures to my profile so that I can visually represent myself.
+
+Acceptance Criteria:
+The user can upload pictures from their device to their profile.
+Uploaded pictures are displayed correctly on the user's profile.
+The user is informed if the picture upload fails due to format or size issues.
+Title: Remove Pictures
+Description: As a user, I can remove pictures from my profile so that I can manage my visual representation.
+
+Acceptance Criteria:
+The user can easily find and select pictures to remove from their profile.
+The selected pictures are removed immediately after confirmation.
+The user is notified of the successful removal of the picture.
+Title: Organize Profile Pictures
+Description: As a user, I can organize images in the order I want them to be seen so that I can prioritize my best photos.
+
+Acceptance Criteria:
+The user can rearrange the order of their pictures via a drag-and-drop interface.
+Changes are saved automatically and reflected immediately on the profile.
+The user interface for rearranging photos is intuitive and easy to use.
+Title: Match with Other Users (Spark)
+Description: As a user, I can match (spark) with other users so that I can find potential romantic interests.
+
+Acceptance Criteria:
+A match is made when two users have swiped right on each other's profile.
+Both users receive a notification when a match occurs.
+Matched users are added to each other's 'Matches' list.
+Title: Initiate Conversations
+Description: As a user, I can initiate a conversation with other users so that I can engage with my matches.
+
+Acceptance Criteria:
+The user can send a message to any of their matches.
+The messaging interface is user-friendly and supports real-time communication.
+Users receive notifications of new messages.
+Title: Block Users
+Description: As a user, I have the ability to block other users so that I can avoid unwanted interactions.
+
+Acceptance Criteria:
+The user can block another user from their profile or messaging interface.
+Blocked users cannot contact or view the profile of the user who blocked them.
+The user can unblock a user if they change their mind.
+Title: Use Emojis in Conversations
+Description: As a user, I can use emojis in conversations so that I can express emotions more effectively.
+
+Acceptance Criteria:
+A variety of emojis are available in the messaging interface.
+Users can easily select and send emojis within messages.
+Emojis are displayed correctly in the conversation.
+Title: Report Users
+Description: As a user, I can report another user so that the admin can take necessary actions against inappropriate behavior.
+
+Acceptance Criteria:
+Users can report other users through their profile or messaging interface.
+The user is required to provide a reason for the report.
+Reported cases are sent to the admin for review.
+Title: Admin Handling Reports
+Description: As an admin, I can review reports so that I can take appropriate actions to maintain a safe community.
+
+Acceptance Criteria:
+Admin receives and can view all user reports.
+Admin can take actions such as warning, suspending, or banning the reported user.
+Admin can communicate with the reporting user if further information is needed
+
+Title: Manage User Accounts
+Description: As an admin, I can manage user accounts so that I can assist with account issues and maintain user account integrity.
+
+Acceptance Criteria:
+Admin can search for, view, and edit user accounts.
+Admin can reset passwords or assist with account recovery.
+Admin can deactivate or delete accounts if necessary, following platform guidelines.
+
+Title: Analyze User Feedback
+Description: As an admin, I can analyze user feedback so that I can improve the app based on user suggestions and complaints.
+
+Acceptance Criteria:
+Admin has access to a system where user feedback is aggregated and categorized.
+Admin can identify common issues or requested features from user feedback.
+Admin can propose changes or improvements to the development team based on user feedback analysis.
+
+User Story for User Feedback Submission
+Title: Submit Feedback
+Description: As a user, I can submit feedback about the app so that I can communicate my experiences, suggestions, or issues to the app administrators.
+
+Acceptance Criteria:
+Feedback Submission Interface: Users have access to an easy-to-use interface within the app to submit feedback.
+Categorization of Feedback: Users can categorize their feedback as a suggestion, complaint, or general comment.
+Confirmation of Submission: Users receive a confirmation message after successfully submitting their feedback.
+Optional Anonymity: Users have the option to submit feedback anonymously if they prefer.
+Follow-up Option: Users can choose to be contacted for a follow-up, providing an email address or phone number for this purpose.
