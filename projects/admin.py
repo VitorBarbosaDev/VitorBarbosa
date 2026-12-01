@@ -456,6 +456,7 @@ class BlogImageInline(admin.TabularInline):
 
 class BlogPostAdmin(SummernoteModelAdmin):
     summernote_fields = ('content',)
+    change_form_template = 'projects/admin_blogpost_change_form.html'
     list_display = ('title', 'featured', 'is_live', 'views', 'likes', 'created_on', 'updated_on', 'notified')
     list_filter = ('featured', 'is_live', 'created_on', 'projects', 'notified')
     list_editable = ('featured',)
@@ -471,6 +472,136 @@ class BlogPostAdmin(SummernoteModelAdmin):
             'all': ('projects/css/admin_custom.css',),
         }
         js = ('projects/js/admin_custom.js',)
+
+    def get_urls(self):
+        urls = [
+            path(
+                '<path:object_id>/send-notification/',
+                self.admin_site.admin_view(self.send_single_notification_view),
+                name='projects_blogpost_send_notification',
+            ),
+        ] + super().get_urls()
+        return urls
+
+    def _send_single_post_notifications(self, request, post):
+        """
+        Sends email notifications for a single blog post to all matching subscribers.
+        Returns tuple: (sent_count, error_count)
+        """
+        post_projects = post.projects.all()
+        if post_projects.exists():
+            subscribers = Subscriber.objects.filter(
+                is_active=True,
+            ).filter(
+                Q(subscribe_all=True) | Q(projects__in=post_projects),
+            ).distinct()
+        else:
+            # Untagged post → only "subscribe to all" subscribers
+            subscribers = Subscriber.objects.filter(
+                is_active=True, subscribe_all=True,
+            )
+
+        sent_count = 0
+        error_count = 0
+
+        for subscriber in subscribers:
+            unsub_path = reverse(
+                'unsubscribe', args=[subscriber.token],
+            )
+            manage_path = reverse(
+                'manage_subscription', args=[subscriber.token],
+            )
+            unsubscribe_url = request.build_absolute_uri(unsub_path)
+            manage_url = request.build_absolute_uri(manage_path)
+            post_url = request.build_absolute_uri(
+                reverse('blog_detail', args=[post.slug]),
+            )
+
+            context = {
+                'post': post,
+                'post_url': post_url,
+                'unsubscribe_url': unsubscribe_url,
+                'manage_url': manage_url,
+            }
+            html_body = render_to_string(
+                'projects/emails/new_blogpost.html', context,
+            )
+            text_body = render_to_string(
+                'projects/emails/new_blogpost.txt', context,
+            )
+
+            email = EmailMultiAlternatives(
+                subject=f'New Blog Post: {post.title}',
+                body=text_body,
+                to=[subscriber.email],
+            )
+            email.attach_alternative(html_body, 'text/html')
+            try:
+                email.send(fail_silently=False)
+                sent_count += 1
+            except Exception as e:
+                error_count += 1
+                self.message_user(
+                    request,
+                    f'Failed to email {subscriber.email}: {e}',
+                    level='error',
+                )
+
+        if sent_count > 0 or not subscribers.exists():
+            post.notified = True
+            post.save(update_fields=['notified'])
+
+        return sent_count, error_count
+
+    def send_single_notification_view(self, request, object_id):
+        post = get_object_or_404(BlogPost, pk=object_id)
+        if not self.has_change_permission(request, post):
+            raise PermissionDenied
+
+        post_url = reverse('admin:projects_blogpost_change', args=[post.pk])
+        is_confirmed = (
+            request.POST.get('confirmed_resend') == 'yes'
+            or request.GET.get('confirmed') == 'yes'
+        )
+
+        if post.notified and not is_confirmed and request.method == 'GET':
+            context = dict(
+                self.admin_site.each_context(request),
+                title=f'Confirm Resend Notification — {post.title}',
+                post_obj=post,
+                posts=[post],
+                already_notified_count=1,
+                total_posts=1,
+                post_url=post_url,
+                single_post=True,
+            )
+            return TemplateResponse(
+                request,
+                'projects/admin_resend_confirm.html',
+                context,
+            )
+
+        sent_count, error_count = self._send_single_post_notifications(request, post)
+
+        if error_count == 0 and sent_count > 0:
+            self.message_user(
+                request,
+                f'Notifications sent for "{post.title}" — {sent_count} email(s) delivered.',
+            )
+        elif sent_count == 0 and error_count == 0:
+            self.message_user(
+                request,
+                f'No active subscribers found for "{post.title}".',
+                level='warning',
+            )
+        elif error_count > 0 and sent_count > 0:
+            self.message_user(
+                request,
+                f'Notifications partially sent for "{post.title}" — {sent_count} email(s) delivered, {error_count} failed.',
+                level='warning',
+            )
+
+        return redirect(post_url)
 
     @admin.action(description='Feature selected posts')
     def make_featured(self, request, queryset):
@@ -500,78 +631,51 @@ class BlogPostAdmin(SummernoteModelAdmin):
 
     @admin.action(description='Send email notifications to subscribers')
     def send_notifications(self, request, queryset):
-        total_sent = 0
-        for post in queryset:
-            if post.notified:
-                self.message_user(
-                    request,
-                    f'"{post.title}" was already notified — skipped.',
-                    level='warning',
-                )
-                continue
-
-            post_projects = post.projects.all()
-            if post_projects.exists():
-                subscribers = Subscriber.objects.filter(
-                    is_active=True,
-                ).filter(
-                    Q(subscribe_all=True) | Q(projects__in=post_projects),
-                ).distinct()
-            else:
-                # Untagged post → only "subscribe to all" subscribers
-                subscribers = Subscriber.objects.filter(
-                    is_active=True, subscribe_all=True,
-                )
-
-            for subscriber in subscribers:
-                unsub_path = reverse(
-                    'unsubscribe', args=[subscriber.token],
-                )
-                manage_path = reverse(
-                    'manage_subscription', args=[subscriber.token],
-                )
-                unsubscribe_url = request.build_absolute_uri(unsub_path)
-                manage_url = request.build_absolute_uri(manage_path)
-                post_url = request.build_absolute_uri(
-                    reverse('blog_detail', args=[post.slug]),
-                )
-
-                context = {
-                    'post': post,
-                    'post_url': post_url,
-                    'unsubscribe_url': unsubscribe_url,
-                    'manage_url': manage_url,
-                }
-                html_body = render_to_string(
-                    'projects/emails/new_blogpost.html', context,
-                )
-                text_body = render_to_string(
-                    'projects/emails/new_blogpost.txt', context,
-                )
-
-                email = EmailMultiAlternatives(
-                    subject=f'New Blog Post: {post.title}',
-                    body=text_body,
-                    to=[subscriber.email],
-                )
-                email.attach_alternative(html_body, 'text/html')
-                try:
-                    email.send(fail_silently=False)
-                    total_sent += 1
-                except Exception as e:
-                    self.message_user(
-                        request,
-                        f'Failed to email {subscriber.email}: {e}',
-                        level='error',
-                    )
-
-            post.notified = True
-            post.save()
-
-        self.message_user(
-            request,
-            f'Notifications sent — {total_sent} email(s) delivered.',
+        is_confirmed = (
+            request.POST.get('confirmed_resend') == 'yes'
+            or request.POST.get('post') == 'yes'
+            or request.POST.get('confirmed') == 'yes'
         )
+
+        already_notified_posts = [p for p in queryset if p.notified]
+
+        # If any selected post has already been notified and resend is not yet confirmed
+        if already_notified_posts and not is_confirmed:
+            context = dict(
+                self.admin_site.each_context(request),
+                title='Confirm Resending Email Notifications',
+                queryset=queryset,
+                posts=queryset,
+                already_notified_posts=already_notified_posts,
+                already_notified_count=len(already_notified_posts),
+                total_posts=queryset.count(),
+                cancel_url=reverse('admin:projects_blogpost_changelist'),
+            )
+            return TemplateResponse(
+                request,
+                'projects/admin_resend_confirm.html',
+                context,
+            )
+
+        # Execute sending for all selected posts
+        total_sent = 0
+        total_errors = 0
+        for post in queryset:
+            sent_count, error_count = self._send_single_post_notifications(request, post)
+            total_sent += sent_count
+            total_errors += error_count
+
+        if total_errors == 0:
+            self.message_user(
+                request,
+                f'Notifications sent — {total_sent} email(s) delivered.',
+            )
+        else:
+            self.message_user(
+                request,
+                f'Notifications completed — {total_sent} email(s) delivered, {total_errors} failed.',
+                level='warning' if total_sent > 0 else 'error',
+            )
 
 
 admin.site.register(BlogPost, BlogPostAdmin)

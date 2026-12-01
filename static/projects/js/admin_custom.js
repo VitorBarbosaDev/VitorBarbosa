@@ -137,12 +137,94 @@
         }
     });
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', injectThemeControls);
-    } else {
+    function initBlogPostActionConfirmation() {
+        var changelistForm = document.getElementById('changelist-form');
+        if (!changelistForm) return;
+
+        changelistForm.addEventListener('submit', function (e) {
+            var actionSelects = changelistForm.querySelectorAll('select[name="action"]');
+            var selectedAction = null;
+            actionSelects.forEach(function (sel) {
+                if (sel.value && sel.value !== '0' && sel.value !== '') {
+                    selectedAction = sel.value;
+                }
+            });
+
+            if (selectedAction !== 'send_notifications') {
+                return;
+            }
+
+            // If already confirmed, allow submission
+            if (changelistForm.querySelector('input[name="confirmed_resend"][value="yes"]')) {
+                return;
+            }
+
+            var checkedBoxes = changelistForm.querySelectorAll('input[name="_selected_action"]:checked');
+            if (checkedBoxes.length === 0) {
+                return;
+            }
+
+            var alreadyNotifiedTitles = [];
+            checkedBoxes.forEach(function (checkbox) {
+                var row = checkbox.closest('tr');
+                if (row) {
+                    var notifiedCell = row.querySelector('.field-notified');
+                    var titleCell = row.querySelector('.field-title');
+                    var title = titleCell ? titleCell.textContent.trim() : 'Selected post';
+
+                    if (notifiedCell) {
+                        var isNotified = false;
+                        var img = notifiedCell.querySelector('img');
+                        var svg = notifiedCell.querySelector('svg');
+
+                        if (img && (img.alt === 'True' || (img.src && img.src.indexOf('icon-yes') !== -1))) {
+                            isNotified = true;
+                        } else if (svg && (svg.getAttribute('aria-label') === 'True' || svg.classList.contains('icon-yes'))) {
+                            isNotified = true;
+                        } else {
+                            var text = notifiedCell.textContent.trim().toLowerCase();
+                            if (text === 'true' || text === 'yes') {
+                                isNotified = true;
+                            }
+                        }
+
+                        if (isNotified) {
+                            alreadyNotifiedTitles.push(title);
+                        }
+                    }
+                }
+            });
+
+            if (alreadyNotifiedTitles.length > 0) {
+                var confirmMessage = 'The following blog post(s) have already been sent to subscribers:\n\n' +
+                    alreadyNotifiedTitles.map(function (t) { return '• ' + t; }).join('\n') +
+                    '\n\nAre you sure you want to resend email notifications?';
+
+                if (window.confirm(confirmMessage)) {
+                    var hiddenInput = document.createElement('input');
+                    hiddenInput.type = 'hidden';
+                    hiddenInput.name = 'confirmed_resend';
+                    hiddenInput.value = 'yes';
+                    changelistForm.appendChild(hiddenInput);
+                } else {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }
+        });
+    }
+
+    function initAll() {
         injectThemeControls();
+        initBlogPostActionConfirmation();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+        initAll();
     }
 
     // Catch dynamic form/inline elements once
-    setTimeout(injectThemeControls, 300);
+    setTimeout(initAll, 300);
 })();

@@ -4080,3 +4080,349 @@ Not Found: /blog/does-not-exist/like/
 Not Found: /project/non-existent-slug/
 Not Found: /project/99999/
 Watching for file changes with StatReloader
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Internal Server Error: /admin/projects/blogpost/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 880, in _resolve_lookup
+    current = current[bit]
+              ~~~~~~~^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\context.py", line 83, in __getitem__
+    raise KeyError(key)
+KeyError: 'post_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 886, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(
+                                            ~~~~~~~^
+        type(current), bit
+        ^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AttributeError: type object 'RequestContext' has no attribute 'post_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+                      ~~~^^^^^
+ValueError: invalid literal for int() with base 10: 'post_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\test\utils.py", line 112, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\test\utils.py", line 112, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\test\utils.py", line 112, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1064, in render
+    output = self.filter_expression.resolve(context)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 736, in resolve
+    arg_vals.append(arg.resolve(context))
+                    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 847, in resolve
+    value = self._resolve_lookup(context)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 903, in _resolve_lookup
+    raise VariableDoesNotExist(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )  # missing attribute
+    ^
+django.template.base.VariableDoesNotExist: Failed lookup for key [post_url] in [{'True': True, 'False': False, 'None': None}, {}, {}, {'site_title': 'Django site admin', 'site_header': 'Django administration', 'site_url': '/', 'has_permission': True, 'available_apps': [{'name': 'Authentication and Authorization', 'app_label': 'auth', 'app_url': '/admin/auth/', 'has_module_perms': True, 'models': [{'model': <class 'django.contrib.auth.models.Group'>, 'name': 'Groups', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/auth/group/', 'add_url': '/admin/auth/group/add/', 'view_only': False}, {'model': <class 'django.contrib.auth.models.User'>, 'name': 'Users', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/auth/user/', 'add_url': '/admin/auth/user/add/', 'view_only': False}]}, {'name': 'Django Summernote', 'app_label': 'django_summernote', 'app_url': '/admin/django_summernote/', 'has_module_perms': True, 'models': [{'model': <class 'django_summernote.models.Attachment'>, 'name': 'Attachments', 'object_name': 'Attachment', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/django_summernote/attachment/', 'add_url': '/admin/django_summernote/attachment/add/', 'view_only': False}]}, {'name': 'Otp_Static', 'app_label': 'otp_static', 'app_url': '/admin/otp_static/', 'has_module_perms': True, 'models': [{'model': <class 'django_otp.plugins.otp_static.models.StaticDevice'>, 'name': 'Static devices', 'object_name': 'StaticDevice', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/otp_static/staticdevice/', 'add_url': '/admin/otp_static/staticdevice/add/', 'view_only': False}]}, {'name': 'Otp_Totp', 'app_label': 'otp_totp', 'app_url': '/admin/otp_totp/', 'has_module_perms': True, 'models': [{'model': <class 'django_otp.plugins.otp_totp.models.TOTPDevice'>, 'name': 'TOTP devices', 'object_name': 'TOTPDevice', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/otp_totp/totpdevice/', 'add_url': '/admin/otp_totp/totpdevice/add/', 'view_only': False}]}, {'name': 'Projects', 'app_label': 'projects', 'app_url': '/admin/projects/', 'has_module_perms': True, 'models': [{'model': <class 'projects.models.BlogImage'>, 'name': 'Blog images', 'object_name': 'BlogImage', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/blogimage/', 'add_url': '/admin/projects/blogimage/add/', 'view_only': False}, {'model': <class 'projects.models.BlogPost'>, 'name': 'Blog posts', 'object_name': 'BlogPost', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/blogpost/', 'add_url': '/admin/projects/blogpost/add/', 'view_only': False}, {'model': <class 'projects.models.CV'>, 'name': 'Cvs', 'object_name': 'CV', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/cv/', 'add_url': '/admin/projects/cv/add/', 'view_only': False}, {'model': <class 'projects.models.Profile'>, 'name': 'Profiles', 'object_name': 'Profile', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/profile/', 'add_url': '/admin/projects/profile/add/', 'view_only': False}, {'model': <class 'projects.models.ProjectImage'>, 'name': 'Project images', 'object_name': 'ProjectImage', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/projectimage/', 'add_url': '/admin/projects/projectimage/add/', 'view_only': False}, {'model': <class 'projects.models.Project'>, 'name': 'Projects', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/project/', 'add_url': '/admin/projects/project/add/', 'view_only': False}, {'model': <class 'projects.models.Subscriber'>, 'name': 'Subscribers', 'object_name': 'Subscriber', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/subscriber/', 'add_url': '/admin/projects/subscriber/add/', 'view_only': False}]}], 'is_popup': False, 'is_nav_sidebar_enabled': True, 'title': 'Confirm Resending Email Notifications', 'queryset': <QuerySet [<BlogPost: Already Sent Blog Post>]>, 'posts': <QuerySet [<BlogPost: Already Sent Blog Post>]>, 'already_notified_posts': [<BlogPost: Already Sent Blog Post>], 'already_notified_count': 1, 'total_posts': 1, 'cancel_url': '/admin/projects/blogpost/', 'LANGUAGE_CODE': 'en-us', 'LANGUAGE_BIDI': False}]
+Internal Server Error: /admin/projects/blogpost/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 880, in _resolve_lookup
+    current = current[bit]
+              ~~~~~~~^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\context.py", line 83, in __getitem__
+    raise KeyError(key)
+KeyError: 'post_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 886, in _resolve_lookup
+    if isinstance(current, BaseContext) and getattr(
+                                            ~~~~~~~^
+        type(current), bit
+        ^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AttributeError: type object 'RequestContext' has no attribute 'post_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 896, in _resolve_lookup
+    current = current[int(bit)]
+                      ~~~^^^^^
+ValueError: invalid literal for int() with base 10: 'post_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 220, in _get_response
+    response = response.render()
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\backends\django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 175, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\test\utils.py", line 112, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\test\utils.py", line 112, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\test\utils.py", line 112, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 966, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 1064, in render
+    output = self.filter_expression.resolve(context)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 736, in resolve
+    arg_vals.append(arg.resolve(context))
+                    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 847, in resolve
+    value = self._resolve_lookup(context)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\template\base.py", line 903, in _resolve_lookup
+    raise VariableDoesNotExist(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )  # missing attribute
+    ^
+django.template.base.VariableDoesNotExist: Failed lookup for key [post_url] in [{'True': True, 'False': False, 'None': None}, {}, {}, {'site_title': 'Django site admin', 'site_header': 'Django administration', 'site_url': '/', 'has_permission': True, 'available_apps': [{'name': 'Authentication and Authorization', 'app_label': 'auth', 'app_url': '/admin/auth/', 'has_module_perms': True, 'models': [{'model': <class 'django.contrib.auth.models.Group'>, 'name': 'Groups', 'object_name': 'Group', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/auth/group/', 'add_url': '/admin/auth/group/add/', 'view_only': False}, {'model': <class 'django.contrib.auth.models.User'>, 'name': 'Users', 'object_name': 'User', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/auth/user/', 'add_url': '/admin/auth/user/add/', 'view_only': False}]}, {'name': 'Django Summernote', 'app_label': 'django_summernote', 'app_url': '/admin/django_summernote/', 'has_module_perms': True, 'models': [{'model': <class 'django_summernote.models.Attachment'>, 'name': 'Attachments', 'object_name': 'Attachment', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/django_summernote/attachment/', 'add_url': '/admin/django_summernote/attachment/add/', 'view_only': False}]}, {'name': 'Otp_Static', 'app_label': 'otp_static', 'app_url': '/admin/otp_static/', 'has_module_perms': True, 'models': [{'model': <class 'django_otp.plugins.otp_static.models.StaticDevice'>, 'name': 'Static devices', 'object_name': 'StaticDevice', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/otp_static/staticdevice/', 'add_url': '/admin/otp_static/staticdevice/add/', 'view_only': False}]}, {'name': 'Otp_Totp', 'app_label': 'otp_totp', 'app_url': '/admin/otp_totp/', 'has_module_perms': True, 'models': [{'model': <class 'django_otp.plugins.otp_totp.models.TOTPDevice'>, 'name': 'TOTP devices', 'object_name': 'TOTPDevice', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/otp_totp/totpdevice/', 'add_url': '/admin/otp_totp/totpdevice/add/', 'view_only': False}]}, {'name': 'Projects', 'app_label': 'projects', 'app_url': '/admin/projects/', 'has_module_perms': True, 'models': [{'model': <class 'projects.models.BlogImage'>, 'name': 'Blog images', 'object_name': 'BlogImage', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/blogimage/', 'add_url': '/admin/projects/blogimage/add/', 'view_only': False}, {'model': <class 'projects.models.BlogPost'>, 'name': 'Blog posts', 'object_name': 'BlogPost', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/blogpost/', 'add_url': '/admin/projects/blogpost/add/', 'view_only': False}, {'model': <class 'projects.models.CV'>, 'name': 'Cvs', 'object_name': 'CV', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/cv/', 'add_url': '/admin/projects/cv/add/', 'view_only': False}, {'model': <class 'projects.models.Profile'>, 'name': 'Profiles', 'object_name': 'Profile', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/profile/', 'add_url': '/admin/projects/profile/add/', 'view_only': False}, {'model': <class 'projects.models.ProjectImage'>, 'name': 'Project images', 'object_name': 'ProjectImage', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/projectimage/', 'add_url': '/admin/projects/projectimage/add/', 'view_only': False}, {'model': <class 'projects.models.Project'>, 'name': 'Projects', 'object_name': 'Project', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/project/', 'add_url': '/admin/projects/project/add/', 'view_only': False}, {'model': <class 'projects.models.Subscriber'>, 'name': 'Subscribers', 'object_name': 'Subscriber', 'perms': {'add': True, 'change': True, 'delete': True, 'view': True}, 'admin_url': '/admin/projects/subscriber/', 'add_url': '/admin/projects/subscriber/add/', 'view_only': False}]}], 'is_popup': False, 'is_nav_sidebar_enabled': True, 'title': 'Confirm Resending Email Notifications', 'queryset': <QuerySet [<BlogPost: Already Sent Blog Post>, <BlogPost: New Blog Post>]>, 'posts': <QuerySet [<BlogPost: Already Sent Blog Post>, <BlogPost: New Blog Post>]>, 'already_notified_posts': [<BlogPost: Already Sent Blog Post>], 'already_notified_count': 1, 'total_posts': 2, 'cancel_url': '/admin/projects/blogpost/', 'LANGUAGE_CODE': 'en-us', 'LANGUAGE_BIDI': False}]
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Forbidden (Permission denied): /admin/projects/blogpost/1/send-notification/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 559, in send_single_notification_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Forbidden (Permission denied): /admin/projects/blogpost/1/send-notification/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 559, in send_single_notification_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/

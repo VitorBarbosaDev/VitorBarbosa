@@ -1,8 +1,10 @@
+from unittest.mock import patch
+from django.core import mail
 from django.test import TestCase, Client
 from django.urls import reverse
 from django.contrib.auth.models import User
 from django_otp.plugins.otp_totp.models import TOTPDevice
-from .models import BlogPost, Project, Profile, ProjectImage, BlogImage
+from .models import BlogPost, Project, Profile, ProjectImage, BlogImage, Subscriber
 
 class BlogSortTest(TestCase):
     def setUp(self):
@@ -1257,4 +1259,216 @@ class AdminMFATest(TestCase):
         self.client.force_login(regular_staff)
 
         res = self.client.get(f'/admin/auth/user/{other_user.id}/mfa/setup/')
+        self.assertEqual(res.status_code, 403)
+
+
+class BlogAdminNotificationTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.admin_user = User.objects.create_superuser(
+            username="admin_notify",
+            email="admin_notify@example.com",
+            password="adminpassword123",
+        )
+        self.client.force_login(self.admin_user)
+
+        self.project = Project.objects.create(title="Game Project", slug="game-project")
+
+        self.sub_all = Subscriber.objects.create(
+            email="sub_all@example.com",
+            subscribe_all=True,
+            is_active=True,
+        )
+        self.sub_project = Subscriber.objects.create(
+            email="sub_project@example.com",
+            subscribe_all=False,
+            is_active=True,
+        )
+        self.sub_project.projects.add(self.project)
+
+        self.sub_inactive = Subscriber.objects.create(
+            email="sub_inactive@example.com",
+            subscribe_all=True,
+            is_active=False,
+        )
+
+        self.post_new = BlogPost.objects.create(
+            title="New Blog Post",
+            slug="new-blog-post",
+            content="<p>Brand new post content</p>",
+            is_live=True,
+            notified=False,
+        )
+        self.post_new.projects.add(self.project)
+
+        self.post_sent = BlogPost.objects.create(
+            title="Already Sent Blog Post",
+            slug="already-sent-blog-post",
+            content="<p>Already sent post content</p>",
+            is_live=True,
+            notified=True,
+        )
+        self.post_sent.projects.add(self.project)
+
+    def test_send_notifications_action_for_unnotified_post(self):
+        """First time sending notifications sends emails to active subscribers and marks post as notified"""
+        mail.outbox.clear()
+        changelist_url = reverse('admin:projects_blogpost_changelist')
+
+        response = self.client.post(changelist_url, {
+            'action': 'send_notifications',
+            '_selected_action': [self.post_new.pk],
+        }, follow=True)
+
+        self.assertEqual(response.status_code, 200)
+        # Should have sent 2 emails (sub_all and sub_project, not sub_inactive)
+        self.assertEqual(len(mail.outbox), 2)
+        recipients = {m.to[0] for m in mail.outbox}
+        self.assertEqual(recipients, {'sub_all@example.com', 'sub_project@example.com'})
+
+        self.post_new.refresh_from_db()
+        self.assertTrue(self.post_new.notified)
+
+    def test_send_notifications_action_for_already_notified_post_without_confirmation(self):
+        """Triggering notification action for an already sent post without confirmation shows intermediate confirmation view"""
+        mail.outbox.clear()
+        changelist_url = reverse('admin:projects_blogpost_changelist')
+
+        response = self.client.post(changelist_url, {
+            'action': 'send_notifications',
+            '_selected_action': [self.post_sent.pk],
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'projects/admin_resend_confirm.html')
+        content = response.content.decode('utf-8')
+        self.assertIn('Confirm Resending Email Notifications', content)
+        self.assertIn('Already Sent Warning', content)
+        self.assertIn(self.post_sent.title, content)
+        self.assertIn('Yes, Resend Notifications', content)
+
+        # No emails sent yet
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_send_notifications_action_for_already_notified_post_with_confirmation(self):
+        """Triggering notification action with confirmed_resend=yes resends emails without blocking"""
+        mail.outbox.clear()
+        changelist_url = reverse('admin:projects_blogpost_changelist')
+
+        response = self.client.post(changelist_url, {
+            'action': 'send_notifications',
+            '_selected_action': [self.post_sent.pk],
+            'confirmed_resend': 'yes',
+        }, follow=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(mail.outbox), 2)
+        recipients = {m.to[0] for m in mail.outbox}
+        self.assertEqual(recipients, {'sub_all@example.com', 'sub_project@example.com'})
+
+        self.post_sent.refresh_from_db()
+        self.assertTrue(self.post_sent.notified)
+
+    def test_send_notifications_mixed_posts_confirmation_and_execution(self):
+        """Mixed batch of new and already sent posts prompts confirmation and sends all when confirmed"""
+        mail.outbox.clear()
+        changelist_url = reverse('admin:projects_blogpost_changelist')
+
+        # 1. Unconfirmed request shows confirmation page listing both posts
+        response = self.client.post(changelist_url, {
+            'action': 'send_notifications',
+            '_selected_action': [self.post_new.pk, self.post_sent.pk],
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'projects/admin_resend_confirm.html')
+        content = response.content.decode('utf-8')
+        self.assertIn(self.post_new.title, content)
+        self.assertIn(self.post_sent.title, content)
+        self.assertEqual(len(mail.outbox), 0)
+
+        # 2. Confirmed request delivers emails for both posts
+        response_confirmed = self.client.post(changelist_url, {
+            'action': 'send_notifications',
+            '_selected_action': [self.post_new.pk, self.post_sent.pk],
+            'confirmed_resend': 'yes',
+        }, follow=True)
+        self.assertEqual(response_confirmed.status_code, 200)
+        self.assertEqual(len(mail.outbox), 4)
+
+    def test_single_post_send_notification_endpoint_and_change_form_button(self):
+        """Single post notification view supports send, resend with confirmation, and renders buttons on change form"""
+        # Change form for unnotified post has Send button
+        change_url_new = reverse('admin:projects_blogpost_change', args=[self.post_new.pk])
+        res_form_new = self.client.get(change_url_new)
+        self.assertEqual(res_form_new.status_code, 200)
+        self.assertIn('Send Email Notification', res_form_new.content.decode('utf-8'))
+
+        # Change form for sent post has Resend button
+        change_url_sent = reverse('admin:projects_blogpost_change', args=[self.post_sent.pk])
+        res_form_sent = self.client.get(change_url_sent)
+        self.assertEqual(res_form_sent.status_code, 200)
+        self.assertIn('Resend Email Notification', res_form_sent.content.decode('utf-8'))
+
+        # Direct GET to send-notification for already sent post without ?confirmed=yes renders confirm template
+        send_url_sent = reverse('admin:projects_blogpost_send_notification', args=[self.post_sent.pk])
+        res_confirm = self.client.get(send_url_sent)
+        self.assertEqual(res_confirm.status_code, 200)
+        self.assertTemplateUsed(res_confirm, 'projects/admin_resend_confirm.html')
+
+        # GET with ?confirmed=yes delivers notification and redirects back to change form
+        mail.outbox.clear()
+        res_execute = self.client.get(f'{send_url_sent}?confirmed=yes', follow=True)
+        self.assertEqual(res_execute.status_code, 200)
+        self.assertEqual(len(mail.outbox), 2)
+        self.assertIn(f'Notifications sent for &quot;{self.post_sent.title}&quot;', res_execute.content.decode('utf-8'))
+
+    def test_send_notifications_handles_smtp_or_email_error_gracefully(self):
+        """If email backend raises an exception (e.g. invalid app password), admin displays error message without crashing"""
+        mail.outbox.clear()
+        changelist_url = reverse('admin:projects_blogpost_changelist')
+
+        with patch.object(mail.EmailMultiAlternatives, 'send', side_effect=Exception("Authentication failed (bad app password)")):
+            response = self.client.post(changelist_url, {
+                'action': 'send_notifications',
+                '_selected_action': [self.post_new.pk],
+            }, follow=True)
+
+            self.assertEqual(response.status_code, 200)
+            content = response.content.decode('utf-8')
+            self.assertIn('Failed to email', content)
+            self.assertIn('Authentication failed (bad app password)', content)
+
+    def test_send_notifications_untagged_post_sends_only_to_subscribe_all(self):
+        """Untagged post notifications only go to subscribers with subscribe_all=True"""
+        untagged_post = BlogPost.objects.create(
+            title="Untagged Post",
+            slug="untagged-post",
+            content="<p>Side project update</p>",
+            is_live=True,
+            notified=False,
+        )
+        mail.outbox.clear()
+        changelist_url = reverse('admin:projects_blogpost_changelist')
+
+        response = self.client.post(changelist_url, {
+            'action': 'send_notifications',
+            '_selected_action': [untagged_post.pk],
+        }, follow=True)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to[0], 'sub_all@example.com')
+
+    def test_single_post_send_notification_permission_denied_for_unauthorized_user(self):
+        """Staff user without change_blogpost permission is denied access to send-notification view"""
+        plain_staff = User.objects.create_user(
+            username="plain_staff_blog",
+            email="plainstaffblog@example.com",
+            password="pass",
+            is_staff=True,
+        )
+        self.client.force_login(plain_staff)
+
+        send_url = reverse('admin:projects_blogpost_send_notification', args=[self.post_new.pk])
+        res = self.client.get(send_url)
         self.assertEqual(res.status_code, 403)
