@@ -1472,3 +1472,193 @@ class BlogAdminNotificationTests(TestCase):
         send_url = reverse('admin:projects_blogpost_send_notification', args=[self.post_new.pk])
         res = self.client.get(send_url)
         self.assertEqual(res.status_code, 403)
+
+
+class ProjectLinksNewTabTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.profile = Profile.objects.create(
+            name="Vitor Barbosa",
+            title="Full Stack Developer",
+            bio="<p>Bio</p>"
+        )
+        self.project_fs_featured = Project.objects.create(
+            title="Full Stack Featured Project",
+            category="Full Stack",
+            template="default",
+            featured=True,
+            description="<p>Description</p>",
+            github_link="https://github.com/example/fs-featured",
+            live_link="https://example.com/fs-featured",
+            download_link="https://example.com/download/fs-featured",
+            external_link="https://external.com/fs-featured",
+            github_label="GitHub Repo",
+            live_label="Live Site",
+            download_label="Download App",
+            external_label="External Docs",
+        )
+        self.project_fs_non_featured = Project.objects.create(
+            title="Full Stack Non-Featured Project",
+            category="Full Stack",
+            template="feature",
+            featured=False,
+            description="<p>Description</p>",
+            github_link="https://github.com/example/fs-non-featured",
+            live_link="https://example.com/fs-non-featured",
+            download_link="https://example.com/download/fs-non-featured",
+            external_link="https://external.com/fs-non-featured",
+        )
+        self.project_game = Project.objects.create(
+            title="Game Gallery Project",
+            category="Games",
+            template="gallery",
+            featured=True,
+            description="<p>Game description</p>",
+            github_link="https://github.com/example/game",
+            live_link="https://example.com/game",
+            download_link="https://example.com/download/game",
+            external_link="https://itch.io/game",
+        )
+
+    def test_home_page_project_links_open_in_new_tab(self):
+        """Verify featured project links on homepage have target="_blank"."""
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            '<a href="https://github.com/example/fs-featured" class="btn btn-primary" target="_blank">GitHub Repo</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/fs-featured" class="btn btn-secondary" target="_blank">Live Site</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/download/fs-featured" class="btn btn-success" target="_blank">Download App</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://external.com/fs-featured" class="btn btn-info" target="_blank">External Docs</a>'
+        )
+
+    def test_full_stack_page_project_links_open_in_new_tab(self):
+        """Verify both featured and non-featured project links on Full Stack page have target="_blank"."""
+        response = self.client.get(reverse('full_stack'))
+        self.assertEqual(response.status_code, 200)
+        # Featured section
+        self.assertContains(
+            response,
+            '<a href="https://github.com/example/fs-featured" class="btn btn-primary" target="_blank">GitHub Repo</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/fs-featured" class="btn btn-secondary" target="_blank">Live Site</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/download/fs-featured" class="btn btn-success" target="_blank">Download App</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://external.com/fs-featured" class="btn btn-info" target="_blank">External Docs</a>'
+        )
+        # Non-featured section
+        self.assertContains(
+            response,
+            '<a href="https://github.com/example/fs-non-featured" class="btn btn-primary" target="_blank">GitHub</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/fs-non-featured" class="btn btn-secondary" target="_blank">Live Demo</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/download/fs-non-featured" class="btn btn-success" target="_blank">Download</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://external.com/fs-non-featured" class="btn btn-info" target="_blank">External Page</a>'
+        )
+
+    def test_games_page_project_links_open_in_new_tab(self):
+        """Verify project links on Games listing page have target="_blank"."""
+        response = self.client.get(reverse('games'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            '<a href="https://github.com/example/game" class="btn btn-primary" target="_blank">GitHub</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/game" class="btn btn-secondary" target="_blank">Live Demo</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://example.com/download/game" class="btn btn-success" target="_blank">Download</a>'
+        )
+        self.assertContains(
+            response,
+            '<a href="https://itch.io/game" class="btn btn-info" target="_blank">External Page</a>'
+        )
+
+    def test_project_detail_templates_links_open_in_new_tab(self):
+        """Verify project detail pages (default, gallery, feature templates) render links with target="_blank"."""
+        # Default template
+        response_default = self.client.get(reverse('project_detail', args=[self.project_fs_featured.slug]))
+        self.assertEqual(response_default.status_code, 200)
+        self.assertContains(
+            response_default,
+            '<a href="https://github.com/example/fs-featured" class="btn btn-primary" target="_blank">GitHub Repo</a>'
+        )
+        self.assertContains(
+            response_default,
+            '<a href="https://example.com/fs-featured" class="btn btn-secondary" target="_blank">Live Site</a>'
+        )
+        self.assertContains(
+            response_default,
+            '<a href="https://example.com/download/fs-featured" class="btn btn-success" target="_blank">Download App</a>'
+        )
+        self.assertContains(
+            response_default,
+            '<a href="https://external.com/fs-featured" class="btn btn-info" target="_blank">External Docs</a>'
+        )
+
+        # Feature template
+        response_feature = self.client.get(reverse('project_detail', args=[self.project_fs_non_featured.slug]))
+        self.assertEqual(response_feature.status_code, 200)
+        self.assertContains(
+            response_feature,
+            '<a href="https://github.com/example/fs-non-featured" class="btn btn-primary" target="_blank">GitHub</a>'
+        )
+        self.assertContains(
+            response_feature,
+            '<a href="https://example.com/fs-non-featured" class="btn btn-secondary" target="_blank">Live Demo</a>'
+        )
+        self.assertContains(
+            response_feature,
+            '<a href="https://example.com/download/fs-non-featured" class="btn btn-success" target="_blank">Download</a>'
+        )
+        self.assertContains(
+            response_feature,
+            '<a href="https://external.com/fs-non-featured" class="btn btn-info" target="_blank">External Page</a>'
+        )
+
+        # Gallery template
+        response_gallery = self.client.get(reverse('project_detail', args=[self.project_game.slug]))
+        self.assertEqual(response_gallery.status_code, 200)
+        self.assertContains(
+            response_gallery,
+            '<a href="https://github.com/example/game" class="btn btn-primary" target="_blank">GitHub</a>'
+        )
+        self.assertContains(
+            response_gallery,
+            '<a href="https://example.com/game" class="btn btn-secondary" target="_blank">Live Demo</a>'
+        )
+        self.assertContains(
+            response_gallery,
+            '<a href="https://example.com/download/game" class="btn btn-success" target="_blank">Download</a>'
+        )
+        self.assertContains(
+            response_gallery,
+            '<a href="https://itch.io/game" class="btn btn-info" target="_blank">External Page</a>'
+        )

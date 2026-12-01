@@ -4426,3 +4426,151 @@ Not Found: /blog/unpublished-draft-post/like/
 Not Found: /blog/does-not-exist/like/
 Not Found: /project/non-existent-slug/
 Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Forbidden (Permission denied): /admin/projects/blogpost/1/send-notification/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 559, in send_single_notification_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Forbidden (Permission denied): /admin/projects/blogpost/1/send-notification/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 559, in send_single_notification_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Forbidden (Permission denied): /admin/projects/blogpost/1/send-notification/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 559, in send_single_notification_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
+Forbidden (Permission denied): /admin/auth/user/3/mfa/setup/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 235, in mfa_setup_view
+    self._check_user_mfa_permission(request, user_obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 231, in _check_user_mfa_permission
+    raise PermissionDenied("You do not have permission to manage MFA for this user.")
+django.core.exceptions.PermissionDenied: You do not have permission to manage MFA for this user.
+Forbidden (Permission denied): /admin/projects/blogpost/1/send-notification/
+Traceback (most recent call last):
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 134, in _wrapper_view
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 62, in _wrapper_view_func
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Vitor\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 242, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Vitor\Desktop\Games\CodeInsitute\VitorBarbosa\projects\admin.py", line 559, in send_single_notification_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+Not Found: /blog/unpublished-draft-post/like/
+Not Found: /blog/does-not-exist/like/
+Not Found: /project/non-existent-slug/
+Not Found: /project/99999/
