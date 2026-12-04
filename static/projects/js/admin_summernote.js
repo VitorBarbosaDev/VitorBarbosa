@@ -87,12 +87,31 @@
         }
     }
 
+    function enhanceEditorIframes($editor) {
+        try {
+            var $target = ($editor && $editor.length) ? $editor : $('.note-editor, .note-editable, body');
+            $target.find('iframe').each(function () {
+                var $iframe = $(this);
+                if (!$iframe.attr('referrerpolicy')) {
+                    $iframe.attr('referrerpolicy', 'strict-origin-when-cross-origin');
+                }
+                if (!$iframe.attr('allow')) {
+                    $iframe.attr('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                }
+                if (!$iframe.attr('allowfullscreen')) {
+                    $iframe.attr('allowfullscreen', 'allowfullscreen');
+                }
+            });
+        } catch (e) {}
+    }
+
     // Register plugin with Summernote
     if ($.summernote) {
         $.extend($.summernote.plugins, {
             'themeToggle': function (context) {
                 var ui = $.summernote.ui;
                 var $editor = context.layoutInfo.editor;
+                var $editable = context.layoutInfo.editable;
 
                 // Create custom button for toolbar
                 context.memo('button.themeToggle', function () {
@@ -120,6 +139,16 @@
                 this.initialize = function () {
                     var theme = getSavedTheme();
                     applyThemeToDocument(theme === 'dark', $editor, false);
+                    enhanceEditorIframes($editor);
+                };
+
+                this.events = {
+                    'summernote.change': function () {
+                        enhanceEditorIframes($editor);
+                    },
+                    'summernote.paste': function () {
+                        setTimeout(function () { enhanceEditorIframes($editor); }, 100);
+                    }
                 };
             }
         });
@@ -129,6 +158,7 @@
     $(document).ready(function () {
         var theme = getSavedTheme();
         applyThemeToDocument(theme === 'dark', $('.note-editor'), false);
+        enhanceEditorIframes($('.note-editor'));
     });
 
     // Listen for messages from parent window

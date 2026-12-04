@@ -8,6 +8,14 @@
     <div class="project-content blog-content mb-4">
         {{ project.description|embed_gifs|safe }}
     </div>
+    {% if project.trailer_url %}
+    <div class="trailer mb-3">
+        <h5>Watch Trailer</h5>
+        <div class="embed-responsive embed-responsive-16by9 custom-video-container">
+            <iframe class="embed-responsive-item custom-video-iframe" src="{{ project.trailer_url|youtube_embed }}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </div>
+    {% endif %}
     {% if project.github_link %}
     <a href="{{ project.github_link }}" class="btn btn-primary" target="_blank">{{ project.github_label }}</a>
     {% endif %}

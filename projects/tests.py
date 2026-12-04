@@ -1662,3 +1662,152 @@ class ProjectLinksNewTabTest(TestCase):
             response_gallery,
             '<a href="https://itch.io/game" class="btn btn-info" target="_blank">External Page</a>'
         )
+
+
+class YouTubeEmbedAndReferrerPolicyTest(TestCase):
+    """Tests verifying fix for YouTube Video Player Configuration Error (Error 153)."""
+
+    def setUp(self):
+        from projects.models import Profile, Project, BlogPost
+        self.profile = Profile.objects.create(
+            name="Vitor Barbosa",
+            bio="<p>Game developer</p>",
+        )
+        self.blog_post = BlogPost.objects.create(
+            title="Devlog: YouTube Embed Test",
+            slug="devlog-yt-embed-test",
+            content="<p>Check out our game video:</p><iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/dQw4w9WgXcQ\"></iframe>",
+            video_url="https://www.youtube.com/watch?v=dQw4w9WgXcQ&feature=shared",
+            is_live=True,
+        )
+        self.project_default = Project.objects.create(
+            title="Video Default Project",
+            slug="video-default-project",
+            description="<p>Test description with video</p>",
+            template="default",
+            category="FS",
+            trailer_url="https://youtu.be/dQw4w9WgXcQ?si=test123",
+        )
+        self.project_feature = Project.objects.create(
+            title="Video Feature Project",
+            slug="video-feature-project",
+            description="<p>Test feature description</p>",
+            template="feature",
+            category="FS",
+            trailer_url="https://www.youtube.com/shorts/dQw4w9WgXcQ",
+        )
+        self.project_gallery = Project.objects.create(
+            title="Video Gallery Project",
+            slug="video-gallery-project",
+            description="<p>Test gallery description</p>",
+            template="gallery",
+            category="GM",
+            trailer_url="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
+        )
+
+    def test_secure_referrer_policy_setting(self):
+        """SECURE_REFERRER_POLICY must be configured to 'strict-origin-when-cross-origin'."""
+        from django.conf import settings
+        self.assertEqual(settings.SECURE_REFERRER_POLICY, 'strict-origin-when-cross-origin')
+
+    def test_response_headers_contain_strict_origin_referrer_policy(self):
+        """Responses must include Referrer-Policy: strict-origin-when-cross-origin header."""
+        res_home = self.client.get(reverse('home'))
+        self.assertEqual(res_home.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin')
+
+        res_blog = self.client.get(reverse('blog_detail', args=[self.blog_post.slug]))
+        self.assertEqual(res_blog.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin')
+
+        res_project = self.client.get(reverse('project_detail', args=[self.project_default.slug]))
+        self.assertEqual(res_project.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin')
+
+    def test_base_template_contains_meta_referrer(self):
+        """Rendered HTML should include meta referrer tag for strict-origin-when-cross-origin."""
+        res = self.client.get(reverse('home'))
+        self.assertContains(res, '<meta name="referrer" content="strict-origin-when-cross-origin"')
+
+    def test_youtube_embed_filter_various_url_formats(self):
+        """youtube_embed filter converts any valid YouTube URL format or iframe snippet to clean embed URL."""
+        from projects.templatetags.custom_filters import youtube_embed
+
+        # Watch URL standard
+        self.assertEqual(
+            youtube_embed('https://www.youtube.com/watch?v=dQw4w9WgXcQ'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Watch URL with params before & after v
+        self.assertEqual(
+            youtube_embed('https://www.youtube.com/watch?feature=player_embedded&v=dQw4w9WgXcQ&t=15s'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # youtu.be short URL
+        self.assertEqual(
+            youtube_embed('https://youtu.be/dQw4w9WgXcQ?si=abcdef123'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Existing embed URL
+        self.assertEqual(
+            youtube_embed('https://www.youtube.com/embed/dQw4w9WgXcQ'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Privacy-enhanced youtube-nocookie embed URL
+        self.assertEqual(
+            youtube_embed('https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Shorts URL
+        self.assertEqual(
+            youtube_embed('https://youtube.com/shorts/dQw4w9WgXcQ?feature=share'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Live stream URL
+        self.assertEqual(
+            youtube_embed('https://www.youtube.com/live/dQw4w9WgXcQ'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Mobile watch URL
+        self.assertEqual(
+            youtube_embed('https://m.youtube.com/watch?v=dQw4w9WgXcQ'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Pasted iframe snippet
+        self.assertEqual(
+            youtube_embed('<iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0"></iframe>'),
+            'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        )
+        # Fallbacks for empty / non-matching
+        self.assertEqual(youtube_embed(''), '')
+        self.assertEqual(youtube_embed(None), None)
+        self.assertEqual(youtube_embed('https://example.com/not-yt'), 'https://example.com/not-yt')
+
+    def test_blog_detail_video_iframe_attributes(self):
+        """Blog detail embedded video iframe has referrerpolicy and allow permissions."""
+        res = self.client.get(reverse('blog_detail', args=[self.blog_post.slug]))
+        self.assertEqual(res.status_code, 200)
+        content = res.content.decode('utf-8')
+
+        self.assertIn('src="https://www.youtube.com/embed/dQw4w9WgXcQ"', content)
+        self.assertIn('referrerpolicy="strict-origin-when-cross-origin"', content)
+        self.assertIn('allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"', content)
+        self.assertIn('allowfullscreen', content)
+
+    def test_project_detail_trailer_iframe_attributes(self):
+        """All project detail templates render trailer video iframes with referrerpolicy and allow permissions."""
+        for proj in [self.project_default, self.project_feature, self.project_gallery]:
+            res = self.client.get(reverse('project_detail', args=[proj.slug]))
+            self.assertEqual(res.status_code, 200)
+            content = res.content.decode('utf-8')
+            self.assertIn('src="https://www.youtube.com/embed/dQw4w9WgXcQ"', content)
+            self.assertIn('referrerpolicy="strict-origin-when-cross-origin"', content)
+            self.assertIn('allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"', content)
+            self.assertIn('allowfullscreen', content)
+
+    def test_embed_gifs_filter_enhances_rich_text_iframes(self):
+        """embed_gifs filter enriches any iframes in rich text with referrerpolicy and permissions."""
+        from projects.templatetags.custom_filters import embed_gifs
+
+        raw_html = '<p>Check out video:</p><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>'
+        enhanced = str(embed_gifs(raw_html))
+        self.assertIn('referrerpolicy="strict-origin-when-cross-origin"', enhanced)
+        self.assertIn('allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"', enhanced)
+        self.assertIn('allowfullscreen', enhanced)

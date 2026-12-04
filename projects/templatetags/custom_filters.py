@@ -14,38 +14,63 @@ def truncate_words(value, word_limit):
 @register.filter
 def youtube_embed(url):
     """
-    Extract the YouTube video ID from any common URL format and return
-    a clean embed URL.  Handles:
+    Extract the YouTube video ID from any common URL format or embed code and return
+    a clean embed URL. Handles:
       - https://www.youtube.com/watch?v=VIDEO_ID&si=...
       - https://youtu.be/VIDEO_ID?si=...
       - https://www.youtube.com/embed/VIDEO_ID
+      - https://www.youtube-nocookie.com/embed/VIDEO_ID
       - https://youtube.com/shorts/VIDEO_ID
+      - https://youtube.com/live/VIDEO_ID
+      - https://youtube.com/v/VIDEO_ID
+      - https://m.youtube.com/watch?v=VIDEO_ID
+      - <iframe ... src="https://www.youtube.com/embed/VIDEO_ID" ...></iframe>
     """
     if not url:
         return url
 
+    url_str = str(url).strip()
+
+    # If a full iframe tag was pasted, extract src
+    if '<iframe' in url_str.lower():
+        src_match = re.search(r'src=["\']([^"\']+)["\']', url_str, re.IGNORECASE)
+        if src_match:
+            url_str = src_match.group(1).strip()
+
     video_id = None
 
-    # youtube.com/watch?v=VIDEO_ID
-    match = re.search(r'(?:youtube\.com/watch\?.*v=)([\w-]+)', url)
+    # youtube.com/watch?v=VIDEO_ID (supports arbitrary query params before or after v=)
+    match = re.search(r'(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com)/watch\?(?:[^\s"\'<>&]*&)?v=([a-zA-Z0-9_-]{11}|[\w-]+)', url_str)
     if match:
         video_id = match.group(1)
 
     # youtu.be/VIDEO_ID
     if not video_id:
-        match = re.search(r'youtu\.be/([\w-]+)', url)
+        match = re.search(r'youtu\.be/([a-zA-Z0-9_-]{11}|[\w-]+)', url_str)
         if match:
             video_id = match.group(1)
 
-    # youtube.com/embed/VIDEO_ID (already an embed link)
+    # youtube.com/embed/VIDEO_ID or youtube-nocookie.com/embed/VIDEO_ID
     if not video_id:
-        match = re.search(r'youtube\.com/embed/([\w-]+)', url)
+        match = re.search(r'(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com)/embed/([a-zA-Z0-9_-]{11}|[\w-]+)', url_str)
         if match:
             video_id = match.group(1)
 
     # youtube.com/shorts/VIDEO_ID
     if not video_id:
-        match = re.search(r'youtube\.com/shorts/([\w-]+)', url)
+        match = re.search(r'(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com)/shorts/([a-zA-Z0-9_-]{11}|[\w-]+)', url_str)
+        if match:
+            video_id = match.group(1)
+
+    # youtube.com/live/VIDEO_ID
+    if not video_id:
+        match = re.search(r'(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com)/live/([a-zA-Z0-9_-]{11}|[\w-]+)', url_str)
+        if match:
+            video_id = match.group(1)
+
+    # youtube.com/v/VIDEO_ID
+    if not video_id:
+        match = re.search(r'(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com)/v/([a-zA-Z0-9_-]{11}|[\w-]+)', url_str)
         if match:
             video_id = match.group(1)
 
@@ -91,11 +116,37 @@ def _get_giphy_embed_src(url):
     return None, None
 
 
+def _enhance_iframes(html_content):
+    """
+    Ensure all embedded iframes (e.g. YouTube videos inserted via Summernote rich text)
+    include referrerpolicy="strict-origin-when-cross-origin", allowfullscreen,
+    and required allow permissions to prevent YouTube player configuration Error 153.
+    """
+    if not html_content or '<iframe' not in html_content.lower():
+        return html_content
+
+    def _replace_iframe(match):
+        tag = match.group(0)
+        # Ensure referrerpolicy
+        if 'referrerpolicy' not in tag.lower():
+            tag = tag[:-1] + ' referrerpolicy="strict-origin-when-cross-origin">'
+        # Ensure allow permissions
+        if 'allow=' not in tag.lower():
+            tag = tag[:-1] + ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">'
+        # Ensure allowfullscreen
+        if 'allowfullscreen' not in tag.lower():
+            tag = tag[:-1] + ' allowfullscreen>'
+        return tag
+
+    return re.sub(r'<iframe\s+[^>]*>', _replace_iframe, html_content, flags=re.IGNORECASE)
+
+
 @register.filter(name='embed_gifs')
 def embed_gifs(value):
     """
     Converts Giphy URLs (in anchor tags or standalone in text) to embedded
     responsive images wrapped in link tags. Preserves existing <img> tags.
+    Also enhances embedded iframes with required referrer-policy and permission attributes.
     """
     if not value or not isinstance(value, str):
         return value
@@ -156,4 +207,5 @@ def embed_gifs(value):
             else:
                 new_tokens.append(token)
 
-    return mark_safe(''.join(new_tokens))
+    processed_html = ''.join(new_tokens)
+    return mark_safe(_enhance_iframes(processed_html))

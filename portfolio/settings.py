@@ -20,6 +20,10 @@ DEBUG = True if os.environ.get("DEVELOPMENT") == "True" else False
 
 ALLOWED_HOSTS = ['.herokuapp.com', '127.0.0.1', 'vitorbarbosadev.com', 'www.vitorbarbosadev.com']
 
+# Referrer Policy: Send full URL for same-origin requests and origin-only for cross-origin requests.
+# Required by embedded players (such as YouTube iframe embeds) to avoid Error 153.
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
